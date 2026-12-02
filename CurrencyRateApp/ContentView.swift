@@ -2,7 +2,7 @@
 //  ContentView.swift
 //  CurrencyRateApp
 //
-//  Created by Labina Kirby on 1/12/26.
+//  Created by Rizqi Aryansa on 1/12/26.
 //
 
 import SwiftUI
