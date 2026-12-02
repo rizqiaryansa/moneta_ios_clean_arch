@@ -1,0 +1,8 @@
+# Local secrets (never commit!)
+Config/Secrets.xcconfig
+
+# Xcode user-specific state
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.DS_Store
