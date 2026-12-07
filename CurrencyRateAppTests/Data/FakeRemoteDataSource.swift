@@ -5,6 +5,9 @@
 //  Created by Rizqi Aryansa on 7/12/26.
 //
 
+import Testing
+@testable import CurrencyRateApp
+
 actor FakeRemoteDataSource: CurrencyRateRemoteDataSource {
     private var currenciesResult: Result<[String: String], Error>
     private var ratesResult: Result<[String: Double], Error>
