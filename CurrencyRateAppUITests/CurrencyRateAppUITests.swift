@@ -1,43 +1,107 @@
-//
-//  CurrencyRateAppUITests.swift
-//  CurrencyRateAppUITests
-//
-//  Created by Rizqi Aryansa on 1/12/26.
-//
-
 import XCTest
 
+// plus picker search & error flows.
 final class CurrencyRateAppUITests: XCTestCase {
 
     override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-
-        // In UI tests it is usually best to stop immediately when a failure occurs.
         continueAfterFailure = false
-
-        // In UI tests it’s important to set the initial state - such as interface orientation - required for your tests before they run. The setUp method is a good place to do this.
-    }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
 
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    private func launchApp(extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchArguments = ["--uitesting"] + extraArguments
         app.launch()
-
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // XCUIAutomation Documentation
-        // https://developer.apple.com/documentation/xcuiautomation
+        return app
     }
 
     @MainActor
-    func testLaunchPerformance() throws {
-        // This measures how long it takes to launch your application.
-        measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
+    private func scrollUntilVisible(
+        _ element: XCUIElement,
+        in scrollView: XCUIElement,
+        maxSwipes: Int = 15
+    ) {
+        var remainingSwipes = maxSwipes
+        while !element.isHittable && remainingSwipes > 0 {
+            scrollView.swipeUp()
+            remainingSwipes -= 1
         }
+    }
+
+    @MainActor
+    func testCurrencyRateDisplaysUSACurrencyCorrectly() {
+        let app = launchApp()
+        let rateList = app.scrollViews["currency_rate_list"]
+        XCTAssertTrue(rateList.waitForExistence(timeout: 5))
+
+        let usaName = app.staticTexts["United States"]
+        scrollUntilVisible(usaName, in: rateList)
+
+        XCTAssertTrue(usaName.exists)
+        XCTAssertTrue(app.staticTexts["USD"].exists)
+        XCTAssertTrue(app.staticTexts["1.0"].exists)
+    }
+
+    @MainActor
+    func testScrollingToSGDCurrencyDisplaysCorrectly() {
+        let app = launchApp()
+        let rateList = app.scrollViews["currency_rate_list"]
+        XCTAssertTrue(rateList.waitForExistence(timeout: 5))
+
+        let sgdLabel = app.staticTexts["Singapore Dollar"]
+        scrollUntilVisible(sgdLabel, in: rateList)
+
+        XCTAssertTrue(sgdLabel.isHittable)
+        XCTAssertTrue(app.staticTexts["SGD"].exists)
+    }
+
+    @MainActor
+    func testTypingAmountUpdatesTextFieldAndRecalculates() {
+        let app = launchApp()
+        let amountField = app.textFields["currency_amount"]
+        XCTAssertTrue(amountField.waitForExistence(timeout: 5))
+
+        amountField.tap()
+        if let currentValue = amountField.value as? String, !currentValue.isEmpty {
+            let deleteString = String(repeating: XCUIKeyboardKey.delete.rawValue, count: currentValue.count)
+            amountField.typeText(deleteString)
+        }
+        amountField.typeText("995")
+
+        XCTAssertEqual(amountField.value as? String, "995")
+
+        let getRatesButton = app.buttons["get_rates_button"]
+        XCTAssertTrue(getRatesButton.waitForExistence(timeout: 5))
+        getRatesButton.tap()
+
+        XCTAssertTrue(app.scrollViews["currency_rate_list"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testCurrencyPickerSearchAndSelectionUpdatesConverter() {
+        let app = launchApp()
+        let selectorButton = app.buttons["currency_selector_button"]
+        XCTAssertTrue(selectorButton.waitForExistence(timeout: 5))
+        selectorButton.tap()
+
+        let searchField = app.textFields["currency_search_input"]
+        XCTAssertTrue(searchField.waitForExistence(timeout: 5))
+        searchField.tap()
+        searchField.typeText("Euro")
+
+        let eurRow = app.buttons["currency_picker_row_EUR"]
+        XCTAssertTrue(eurRow.waitForExistence(timeout: 5))
+        eurRow.tap()
+
+        // Picker dismisses and main converter updates to EUR
+        XCTAssertFalse(searchField.waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["EUR"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testErrorStateDisplaysWhenServiceFailsOffline() {
+        let app = launchApp(extraArguments: ["--uitesting-error"])
+        let errorTitle = app.staticTexts["Oops! Something went wrong"]
+        XCTAssertTrue(errorTitle.waitForExistence(timeout: 5))
     }
 }
