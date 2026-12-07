@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct CurrencyInputBar: View {
+struct CurrencyInputBarView: View {
     
     @Binding var amount: String
     let selectedCurrency: String

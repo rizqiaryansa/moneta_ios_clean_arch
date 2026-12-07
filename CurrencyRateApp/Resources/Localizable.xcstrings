@@ -1,0 +1,86 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "Amount" : {
+
+    },
+    "Back" : {
+
+    },
+    "Change currency" : {
+
+    },
+    "Conversion rates reference: USD" : {
+
+    },
+    "Currency Converter" : {
+
+    },
+    "currency_not_found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Currency not found"
+          }
+        }
+      }
+    },
+    "Get Rates" : {
+
+    },
+    "Hello, world!" : {
+
+    },
+    "Loading currencies" : {
+
+    },
+    "oops_something_went_wrong" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oops! Something went wrong"
+          }
+        }
+      }
+    },
+    "Rate List" : {
+
+    },
+    "Search currency or country" : {
+
+    },
+    "Select currency, current %@" : {
+
+    },
+    "try_again_get_rates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again by clicking “Get Rates” to load all currencies"
+          }
+        }
+      }
+    },
+    "try_searching_another_currency" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try searching for another available currency"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

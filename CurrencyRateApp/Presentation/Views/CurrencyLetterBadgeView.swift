@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct CurrencyLetterBadge: View {
+struct CurrencyLetterBadgeView: View {
     
     let letter: String
     var backgroundColor: Color = Color(red: 0.82, green: 0.73, blue: 0.95)

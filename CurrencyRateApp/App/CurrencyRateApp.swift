@@ -9,9 +9,17 @@ import SwiftUI
 
 @main
 struct CurrencyRateApp: App {
+    
+    @State private var container = AppContainer.makeDefault()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            CurrencyConverterView(
+                viewModel: container.currencyRateViewModel, makeCurrencyListViewModel: {
+                    container.makeCurrencyListViewModel()
+                }
+            )
+            .preferredColorScheme(.dark)
         }
     }
 }

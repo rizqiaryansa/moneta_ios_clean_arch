@@ -6,12 +6,13 @@
 //
 
 import SwiftUI
+import Foundation
 
 
-struct ContentUnavailableView: View {
+struct EmptyOrErrorStateView: View {
     
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringResource
+    let subtitle: LocalizedStringResource
     let systemImage: String
     
     var body: some View {
